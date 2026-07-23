@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>JKS HUB 4.7 — Precificação e Orçamentos</title>
+<style>
+:root{
+  --blue:#113a6e;--blue2:#0a2b54;--yellow:#f8ca35;--bg:#f4f7fb;--card:#fff;
+  --text:#1f2937;--muted:#667085;--border:#d8e1ee;--green:#168347;--red:#c83b3b;--orange:#c37b16;
+}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text)}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+.app{display:grid;grid-template-columns:280px 1fr;min-height:100vh}
+.side{background:var(--blue2);color:white;padding:20px 16px;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{display:flex;gap:12px;align-items:center;margin-bottom:24px}.logo{width:58px;height:58px;border-radius:16px;background:var(--yellow);color:var(--blue2);display:grid;place-items:center;font-weight:900;font-size:22px}
+.brand h1{margin:0;font-size:20px}.brand small{color:#cbd8ea}
+.nav{display:grid;gap:8px}.nav button{border:0;background:transparent;color:#dce7f7;text-align:left;padding:13px 14px;border-radius:12px;font-weight:800}.nav button.active,.nav button:hover{background:#ffffff18;color:#fff}
+.main{min-width:0}.top{height:72px;background:white;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 24px;position:sticky;top:0;z-index:2}
+.content{padding:24px;max-width:1500px;margin:auto}.head h2{margin:0;color:var(--blue)}.head p{margin:6px 0 18px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:20px;box-shadow:0 6px 24px #17365c0a}.card h3{margin:0 0 14px;color:var(--blue)}
+.grid{display:grid;gap:18px}.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+label{display:block;font-size:14px;font-weight:800;margin:0 0 6px}input,select,textarea{width:100%;padding:12px 13px;border:1px solid var(--border);border-radius:12px;background:white}
+small.help{display:block;color:var(--muted);margin-top:5px;line-height:1.4}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.primary,.secondary,.danger{padding:11px 16px;border-radius:12px;font-weight:800}.primary{border:0;background:var(--blue);color:#fff}.secondary{border:1px solid var(--border);background:#fff;color:var(--blue)}.danger{border:0;background:var(--red);color:#fff}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}.step{padding:14px;border-radius:14px;background:#eef3f9;color:var(--muted);font-weight:800}.step.active{background:var(--blue);color:#fff}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}.metric{padding:13px;border:1px solid #e5ebf3;background:#fff;border-radius:12px}.metric small{display:block;margin-bottom:5px;color:var(--muted)}.metric b{color:var(--blue);font-size:19px}
+.result{margin-top:18px;padding:18px;border-radius:16px;border:2px solid var(--border)}.good{background:#effaf4;border-color:#83caa1}.warn{background:#fff9e8;border-color:#e5c66a}.bad{background:#fff0f0;border-color:#e39b9b}
+.callout{margin-top:14px;padding:14px;border-radius:12px;background:#f7faff;border:1px solid #dfe9f7;line-height:1.55}.callout.good{background:#effaf4;border-color:#91d0aa}.callout.warn{background:#fff8e8;border-color:#efd17a}.callout.bad{background:#fff0f0;border-color:#e4a2a2}
+.badge{display:inline-block;padding:5px 9px;border-radius:999px;font-size:12px;font-weight:800}.badge.green{background:#e6f7ed;color:var(--green)}.badge.yellow{background:#fff2c8;color:#8a6200}.badge.red{background:#fde7e7;color:var(--red)}.badge.blue{background:#e8f0fb;color:var(--blue)}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:11px;border-bottom:1px solid #e9eef5;font-size:14px}th{background:#f8fbff;color:var(--blue)}.table-wrap{overflow:auto}
+canvas{width:100%;height:280px;border:1px solid var(--border);border-radius:14px;background:white}.muted{color:var(--muted)}.kpi{font-size:30px;font-weight:900;color:var(--blue)}
+.switches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.switchbox{padding:14px;border:1px solid var(--border);border-radius:14px;background:#fff}
+.toast{position:fixed;right:20px;bottom:20px;background:#102f59;color:#fff;padding:14px 18px;border-radius:12px;box-shadow:0 10px 30px #0004;z-index:20}
+@media(max-width:980px){.app{grid-template-columns:1fr}.side{position:static;height:auto}.nav{grid-template-columns:repeat(2,1fr)}.form,.grid2,.grid3,.metrics,.steps,.switches{grid-template-columns:1fr}.content{padding:16px}}
+
+.quote-shell{display:grid;gap:18px}
+.quote-items{display:grid;gap:10px}
+.quote-row{display:grid;grid-template-columns:2.2fr .65fr .8fr .75fr auto;gap:8px;align-items:end}
+.quote-preview{background:#fff;border:1px solid var(--border);border-radius:18px;padding:24px}
+.quote-paper{max-width:980px;margin:auto;background:white;color:#111;border:1px solid #d8dedb;border-radius:18px;overflow:hidden;page-break-inside:avoid;break-inside:avoid-page}
+.quote-header{display:grid;grid-template-columns:1fr 1.4fr;min-height:180px;border-bottom:1px solid #d8dedb}
+.quote-brand{padding:26px;background:linear-gradient(145deg,#082d1e,#0e5a3a);color:#fff}
+.quote-brand .mark{font-size:42px;font-weight:900;letter-spacing:2px}.quote-brand h3{color:#fff;margin:8px 0}.quote-brand p{margin:4px 0;font-size:13px}
+.quote-title{padding:28px}.quote-title h1{font-size:46px;margin:0;color:#0b3e2a;letter-spacing:2px}.quote-title .line{height:5px;border-radius:99px;background:linear-gradient(90deg,#0b5a38 0 45%,#f2b919 45% 70%,#0b5a38 70%);margin:12px 0 22px}
+.quote-client{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;padding:20px 24px;background:#f8fbf9;border-bottom:1px solid #d8dedb}
+.quote-client b{color:#0b3e2a}
+.quote-table{width:100%;border-collapse:collapse}.quote-table th{background:#083c29;color:white;padding:13px}.quote-table td{padding:13px;border-bottom:1px solid #dfe5e1}.quote-table th,.quote-table td{text-align:left}
+.quote-total{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:20px 24px}
+.quote-box{border:1px solid #d8dedb;border-radius:14px;padding:15px}.quote-box strong{display:block;color:#0b3e2a;font-size:22px;margin-top:6px}
+.quote-grand{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 24px 20px}.quote-grand>div{background:#073b28;color:white;border-radius:14px;padding:17px;text-align:center}.quote-grand strong{display:block;font-size:30px;margin-top:4px}
+.quote-details{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 24px 20px}.quote-details>div{border:1px solid #d8dedb;border-radius:14px;padding:15px;line-height:1.55}
+.quote-footer{background:#073b28;color:white;padding:12px 24px;display:flex;justify-content:space-between;gap:16px;font-size:13px}
+.remove-item{height:43px}
+@media(max-width:980px){.quote-row{grid-template-columns:1fr 1fr}.quote-row>div:first-child{grid-column:1/-1}.quote-header,.quote-client,.quote-total,.quote-grand,.quote-details{grid-template-columns:1fr}.quote-title h1{font-size:34px}}
+@page{
+ size:A4 portrait;
+ margin:5mm;
+}
+@media print{
+ html,body{
+  width:210mm;
+  min-height:297mm;
+  margin:0!important;
+  padding:0!important;
+  background:#fff!important;
+  -webkit-print-color-adjust:exact!important;
+  print-color-adjust:exact!important;
+ }
+ *{
+  -webkit-print-color-adjust:exact!important;
+  print-color-adjust:exact!important;
+  box-sizing:border-box!important;
+ }
+ .side,.top,.head,.no-print,.toast{display:none!important}
+ .app,.main,.content,.quote-shell,.quote-preview{
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  background:#fff!important;
+ }
+ .quote-paper{
+  width:200mm!important;
+  max-width:200mm!important;
+  min-height:auto!important;
+  margin:0 auto!important;
+  border:1px solid #d8dedb!important;
+  border-radius:5mm!important;
+  overflow:hidden!important;
+  transform:none!important;
+  page-break-inside:avoid!important;
+  break-inside:avoid-page!important;
+  font-size:9.2pt!important;
+ }
+ .quote-header{
+  display:grid!important;
+  grid-template-columns:42% 58%!important;
+  min-height:43mm!important;
+  page-break-inside:avoid!important;
+ }
+ .quote-brand{padding:6mm!important}
+ .quote-brand .mark{font-size:27pt!important}
+ .quote-brand h3{font-size:14pt!important;margin:2mm 0!important}
+ .quote-brand p{font-size:8pt!important;margin:1mm 0!important;line-height:1.25!important}
+ .quote-title{padding:7mm!important}
+ .quote-title h1{font-size:29pt!important}
+ .quote-title .line{height:1.2mm!important;margin:3mm 0 5mm!important}
+ .quote-client{
+  display:grid!important;
+  grid-template-columns:1fr 1fr!important;
+  gap:1.5mm 5mm!important;
+  padding:4mm 5mm!important;
+  font-size:8.7pt!important;
+  line-height:1.25!important;
+ }
+ .quote-table{
+  table-layout:fixed!important;
+  font-size:8pt!important;
+  page-break-inside:avoid!important;
+ }
+ .quote-table th{
+  padding:2.6mm 2mm!important;
+  font-size:7.6pt!important;
+  white-space:nowrap!important;
+ }
+ .quote-table td{
+  padding:2.5mm 2mm!important;
+  line-height:1.2!important;
+ }
+ .quote-table th:nth-child(1),.quote-table td:nth-child(1){width:27%!important}
+ .quote-table th:nth-child(2),.quote-table td:nth-child(2){width:8%!important}
+ .quote-table th:nth-child(n+3),.quote-table td:nth-child(n+3){width:16.25%!important}
+ .quote-total{
+  display:grid!important;
+  grid-template-columns:repeat(3,1fr)!important;
+  gap:2.5mm!important;
+  padding:4mm 5mm 3mm!important;
+  page-break-inside:avoid!important;
+ }
+ .quote-box{padding:3mm!important;border-radius:3mm!important;font-size:8.4pt!important}
+ .quote-box strong{font-size:14pt!important;margin-top:1mm!important}
+ .quote-grand{
+  display:grid!important;
+  grid-template-columns:1fr 1fr!important;
+  gap:2.5mm!important;
+  padding:0 5mm 3mm!important;
+  page-break-inside:avoid!important;
+ }
+ .quote-grand>div{padding:3mm!important;border-radius:3mm!important;font-size:8.5pt!important}
+ .quote-grand strong{font-size:17pt!important;margin-top:1mm!important}
+ .quote-details{
+  display:grid!important;
+  grid-template-columns:1fr 1fr!important;
+  gap:2.5mm!important;
+  padding:0 5mm 3mm!important;
+  font-size:7.8pt!important;
+  page-break-inside:avoid!important;
+ }
+ .quote-details>div{padding:3mm!important;border-radius:3mm!important;line-height:1.35!important}
+ .quote-footer{
+  padding:2.5mm 5mm!important;
+  font-size:7.2pt!important;
+  line-height:1.25!important;
+  page-break-inside:avoid!important;
+ }
+}
+
+
+/* ===== JKS HUB 4.6 - Mobile/PWA ===== */
+@media (max-width: 820px){
+  body{font-size:14px}
+  .app{display:block!important}
+  .side{
+    position:sticky!important;
+    top:0!important;
+    width:100%!important;
+    height:auto!important;
+    display:flex!important;
+    flex-direction:row!important;
+    align-items:center!important;
+    overflow-x:auto!important;
+    z-index:999!important;
+    border-right:0!important;
+    border-bottom:1px solid #d7e1dc!important;
+    padding:8px!important;
+  }
+  .side .brand{min-width:max-content!important;margin-right:10px!important}
+  .side nav{display:flex!important;gap:6px!important;min-width:max-content!important}
+  .side nav button,.side nav a{
+    white-space:nowrap!important;
+    padding:10px 12px!important;
+    font-size:13px!important;
+  }
+  .main{margin-left:0!important;width:100%!important}
+  .top{position:sticky!important;top:58px!important;z-index:998!important;padding:10px 12px!important}
+  .content{padding:12px!important}
+  .head{display:block!important}
+  .head h2{font-size:24px!important}
+  .grid,.cards,.form,.quote-client,.quote-details,.quote-total,.quote-grand{
+    grid-template-columns:1fr!important;
+  }
+  .card{padding:14px!important;border-radius:14px!important}
+  .quote-shell{display:block!important}
+  .quote-preview{padding:0!important;border:0!important;overflow-x:auto!important}
+  .quote-paper{
+    min-width:760px!important;
+    transform:scale(.44);
+    transform-origin:top left;
+    margin-bottom:-56%!important;
+  }
+  .quote-items{overflow-x:auto!important}
+  .quote-row{
+    min-width:760px!important;
+    grid-template-columns:2fr .7fr 1fr 1fr auto!important;
+  }
+  .actions{
+    display:grid!important;
+    grid-template-columns:1fr!important;
+    gap:8px!important;
+  }
+  .actions button{width:100%!important}
+  input,select,textarea,button{font-size:16px!important}
+}
+@media (max-width: 480px){
+  .quote-paper{
+    transform:scale(.39);
+    margin-bottom:-63%!important;
+  }
+  .top{top:56px!important}
+}
+
+
+/* ===== CORREÇÃO MOBILE 4.7: CABEÇALHO AZUL COMPACTO ===== */
+@media (max-width: 820px){
+  .side{
+    position:sticky!important;
+    top:0!important;
+    display:block!important;
+    width:100%!important;
+    height:auto!important;
+    max-height:116px!important;
+    padding:8px 10px!important;
+    overflow:hidden!important;
+    z-index:999!important;
+  }
+
+  .brand{
+    height:42px!important;
+    margin:0 0 6px!important;
+    gap:8px!important;
+    align-items:center!important;
+  }
+
+  .logo{
+    width:36px!important;
+    height:36px!important;
+    min-width:36px!important;
+    border-radius:10px!important;
+    font-size:13px!important;
+  }
+
+  .brand h1{
+    font-size:17px!important;
+    line-height:1.05!important;
+  }
+
+  .brand small{
+    display:block!important;
+    font-size:10px!important;
+    line-height:1.1!important;
+  }
+
+  .nav{
+    display:flex!important;
+    grid-template-columns:none!important;
+    flex-wrap:nowrap!important;
+    gap:6px!important;
+    width:100%!important;
+    overflow-x:auto!important;
+    overflow-y:hidden!important;
+    padding:0 0 3px!important;
+    scrollbar-width:none!important;
+  }
+
+  .nav::-webkit-scrollbar{display:none!important}
+
+  .nav button{
+    flex:0 0 auto!important;
+    width:auto!important;
+    min-width:max-content!important;
+    padding:8px 11px!important;
+    border-radius:10px!important;
+    font-size:12px!important;
+    line-height:1.15!important;
+    white-space:nowrap!important;
+  }
+
+  .top{
+    top:103px!important;
+    min-height:52px!important;
+    height:auto!important;
+    padding:9px 12px!important;
+    gap:8px!important;
+    font-size:13px!important;
+  }
+
+  .top #clock{
+    font-size:12px!important;
+    white-space:nowrap!important;
+  }
+}
+
+@media (max-width: 480px){
+  .side{max-height:108px!important}
+  .brand{height:38px!important}
+  .logo{
+    width:32px!important;
+    height:32px!important;
+    min-width:32px!important;
+    font-size:12px!important;
+  }
+  .brand h1{font-size:16px!important}
+  .brand small{font-size:9px!important}
+  .nav button{
+    padding:7px 10px!important;
+    font-size:11px!important;
+  }
+  .top{top:96px!important}
+}
+
+</style>
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b4f3a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="JKS HUB">
+<link rel="apple-touch-icon" href="icon-192.png">
+
+</head>
+<body>
+<div class="app">
+<aside class="side">
+  <div class="brand"><div class="logo">JKS</div><div><h1>JKS HUB</h1><small>Precificação e Orçamentos 4.7</small></div></div>
+  <div class="nav">
+    <button class="active" data-page="initial">1. Preço inicial</button>
+    <button data-page="freight">2. Frete real</button>
+    <button data-page="lab">3. Laboratório</button>
+    <button data-page="tiers">Kits e atacado</button>
+    <button data-page="promo">Promoções</button>
+    <button data-page="strategy">Estratégia de venda</button>
+    <button data-page="direct">Venda direta</button>
+    <button data-page="quote">Gerador de orçamento</button>
+    <button data-page="saved">Simulações salvas</button>
+  </div>
+</aside>
+<main class="main">
+<header class="top"><strong>Central de Precificação e Decisão</strong><span id="clock" class="muted"></span></header>
+<div id="content" class="content"></div>
+</main>
+</div>
+<div id="toast" class="toast hidden"></div>
+
+<script>
+const PRODUCTS=[
+{name:"Fecho Manopla",cost:.40,weight:.031,type:"standard"},
+{name:"Fecho Fenda Nylon",cost:.40,weight:.031,type:"standard"},
+{name:"Fecho Triângulo",cost:.40,weight:.031,type:"standard"},
+{name:"Fecho Fenda Zamac",cost:1.85,weight:.041,type:"standard"},
+{name:"Fecho Cremona",cost:35,weight:.480,type:"standard"},
+{name:"Fecho Cremona Completo",cost:47,weight:1.450,type:"standard"},
+{name:"Presilha Agroclip",cost:.10,weight:0,type:"agroclip"},
+{name:"Tela Mosquiteira de Fibra de Vidro com Velcro",cost:0,weight:0,type:"mosquiteira"}
+];
+const RATE_RULES={
+"Mercado Livre":{
+  "Clássico":{commission:11.5,fixed:6.50},
+  "Premium":{commission:16.5,fixed:6.50}
+},
+"Mercado Livre Full":{
+  "Clássico":{commission:11.5,fixed:6.50},
+  "Premium":{commission:16.5,fixed:6.50}
+},
+"Shopee":{
+  "Padrão":{commission:20,fixed:4},
+  "Frete Grátis":{commission:20,fixed:4},
+  "Afiliados":{commission:28,fixed:4}
+},
+"Magalu":{
+  "Padrão":{commission:18,fixed:0},
+  "Fulfillment":{commission:18,fixed:0}
+},
+"TikTok Shop":{
+  "Padrão":{commission:12,fixed:0},
+  "Afiliados":{commission:20,fixed:0},
+  "Fulfillment":{commission:12,fixed:0}
+}
+};
+let sims=JSON.parse(localStorage.getItem("jks_prec_20_sims")||"[]");
+let current=JSON.parse(localStorage.getItem("jks_prec_20_current")||"null");
+const $=id=>document.getElementById(id);
+const money=v=>Number(v||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+function toast(t){$("toast").textContent=t;$("toast").classList.remove("hidden");setTimeout(()=>$("toast").classList.add("hidden"),2500)}
+function saveCurrent(){localStorage.setItem("jks_prec_20_current",JSON.stringify(current))}
+function head(t,s){return `<div class="head"><h2>${t}</h2><p>${s}</p></div>`}
+function go(p){document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===p));({initial,freight,lab,tiers,promo,strategy,direct,quote,saved}[p]||initial)()}
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
+setInterval(()=>{$("clock").textContent=new Date().toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"})},1000);
+
+function typeOptions(platform,selected=""){
+ return Object.keys(RATE_RULES[platform]).map(t=>`<option ${t===selected?"selected":""}>${t}</option>`).join("");
+}
+function calculate(data){
+ const q=data.qty,c=data.cost,pack=data.pack,comm=data.commission/100,tax=data.tax/100,fixed=data.fixed,freight=data.freeShipping?data.freight:0,desired=data.desired/100,price=data.price||0;
+ const productCost=q*c,variable=comm+tax,totalFixed=productCost+pack+fixed+freight;
+ const suggested=totalFixed/(1-variable-desired);
+ const used=price||suggested;
+ const commissionValue=used*comm,taxValue=used*tax;
+ const net=used-productCost-pack-fixed-freight-commissionValue-taxValue;
+ const margin=used?net/used:0;
+ const minimum=totalFixed/(1-variable);
+ return {...data,productCost,totalFixed,suggested,price:used,commissionValue,taxValue,net,margin,minimum,unitPrice:used/q,unitProfit:net/q}
+}
+
+function initial(){
+ const defaultData={productIndex:0,qty:1,cost:PRODUCTS[0].cost,platform:"Mercado Livre",type:"Clássico",commission:11.5,fixed:6.5,pack:4,tax:10,desired:20,price:0,previousPrice:0,listingStatus:"Existente",freight:0,freeShipping:true,width:1,height:1,screenRate:8.67,velcroRate:3};
+ const c={...defaultData,...(current||{})};
+ if(!PRODUCTS[c.productIndex]) c.productIndex=0;
+ const selectedProduct=PRODUCTS[c.productIndex];
+
+ $("content").innerHTML=head("1. Preço inicial para o Bling","Calcule o valor antes de a plataforma informar o frete.")+
+ `<div class="steps"><div class="step active">1. Calcular sem frete</div><div class="step">2. Publicar pelo Bling</div><div class="step">3. Informar frete real</div></div>
+ <div class="grid grid2">
+ <div class="card"><h3>Produto e plataforma</h3>
+ <div class="form">
+ <div><label>Produto</label><select id="pProduct">${PRODUCTS.map((p,i)=>`<option value="${i}" ${i===c.productIndex?"selected":""}>${p.name}</option>`).join("")}</select></div>
+ <div><label>Situação do anúncio</label><select id="pListingStatus"><option ${c.listingStatus==="Existente"?"selected":""}>Existente</option><option ${c.listingStatus==="Novo"?"selected":""}>Novo</option></select><small class="help">Use “Existente” para revisar anúncios antigos e “Novo” para criar um preço do zero.</small></div>
+ <div><label>Preço em que estava vendendo</label><input id="pPreviousPrice" type="number" step=".01" value="${c.previousPrice||0}"><small class="help">Para anúncio novo, deixe em R$ 0,00.</small></div>
+ <div><label>Quantidade no anúncio</label><input id="pQty" type="number" value="${c.qty}" min="1"></div>
+ <div><label>Peso total</label><input id="pWeight" readonly><small class="help" id="weightHelp"></small></div>
+ <div><label>Custo unitário</label><input id="pCost" type="number" step=".01" value="${c.cost}"><small class="help" id="costHelp"></small></div>
+ </div>
+
+ <div id="mosquitoFields" class="card hidden" style="margin-top:16px;background:#f8fbff">
+   <h3>Medidas da mosquiteira</h3>
+   <div class="form">
+     <div><label>Largura (m)</label><input id="pWidth" type="number" min=".01" step=".01" value="${c.width||1}"></div>
+     <div><label>Altura (m)</label><input id="pHeight" type="number" min=".01" step=".01" value="${c.height||1}"></div>
+     <div><label>Custo da tela por m²</label><input id="pScreenRate" type="number" step=".01" value="${c.screenRate||8.67}"></div>
+     <div><label>Custo do velcro por metro</label><input id="pVelcroRate" type="number" step=".01" value="${c.velcroRate||3}"></div>
+   </div>
+   <div id="mosquitoSummary" class="callout good"></div>
+ </div>
+
+ <div class="form" style="margin-top:16px">
+ <div><label>Embalagem total</label><input id="pPack" type="number" step=".01" value="${c.pack}"></div>
+ <div><label>Marketplace</label><select id="pPlatform">${Object.keys(RATE_RULES).map(p=>`<option ${p===c.platform?"selected":""}>${p}</option>`).join("")}</select></div>
+ <div><label>Tipo do anúncio</label><select id="pType">${typeOptions(c.platform,c.type)}</select></div>
+ <div><label>Comissão (%)</label><input id="pCommission" type="number" step=".01" value="${c.commission}"></div>
+ <div><label>Tarifa fixa</label><input id="pFixed" type="number" step=".01" value="${c.fixed}"></div>
+ <div><label>Imposto (%)</label><input id="pTax" type="number" step=".01" value="${c.tax}"></div>
+ <div><label>Margem desejada (%)</label><input id="pDesired" type="number" step=".01" value="${c.desired}"></div>
+ </div>
+ <div class="actions"><button class="primary" id="calcInitial">Calcular preço para o Bling</button></div>
+ </div>
+
+ <div class="card"><h3>O que muda automaticamente</h3>
+ <div class="callout"><b>Mercado Livre Clássico:</b> 11,5% nesta categoria.<br><b>Mercado Livre Premium:</b> 16,5% nesta categoria.<br><br>Ao trocar o tipo do anúncio, a comissão e todos os cálculos serão atualizados.</div>
+ <div class="callout good"><b>Produtos especiais cadastrados:</b><br>
+ • Presilha Agroclip com custo padrão de <b>R$ 0,10 por unidade</b>.<br>
+ • Tela Mosquiteira com custo automático de <b>R$ 8,67 por m²</b> mais <b>R$ 3,00 por metro de velcro</b>.
+ </div>
+ <div id="initialResult"></div></div></div>`;
+
+ const getProduct=()=>PRODUCTS[+$("pProduct").value];
+
+ const updateMosquitoCost=()=>{
+   const p=getProduct();
+   if(p.type!=="mosquiteira") return;
+   const width=+$("pWidth").value||0;
+   const height=+$("pHeight").value||0;
+   const screenRate=+$("pScreenRate").value||0;
+   const velcroRate=+$("pVelcroRate").value||0;
+   const area=width*height;
+   const perimeter=(width+height)*2;
+   const screenCost=area*screenRate;
+   const velcroCost=perimeter*velcroRate;
+   const unitCost=screenCost+velcroCost;
+   $("pCost").value=unitCost.toFixed(2);
+   $("mosquitoSummary").innerHTML=`<b>Cálculo automático por unidade</b><br>
+   Área: <b>${area.toFixed(2)} m²</b> × ${money(screenRate)} = <b>${money(screenCost)}</b><br>
+   Velcro: <b>${perimeter.toFixed(2)} m</b> × ${money(velcroRate)} = <b>${money(velcroCost)}</b><br>
+   Custo de material por unidade: <b>${money(unitCost)}</b>`;
+ };
+
+ const updateProductFields=()=>{
+   const p=getProduct();
+   const isMosquito=p.type==="mosquiteira";
+   $("mosquitoFields").classList.toggle("hidden",!isMosquito);
+   $("pCost").readOnly=isMosquito;
+
+   if(isMosquito){
+     $("costHelp").textContent="Calculado automaticamente pela área da tela e pelo perímetro do velcro.";
+     $("weightHelp").textContent="Peso ainda não cadastrado; este campo não interfere no preço.";
+     updateMosquitoCost();
+   }else{
+     $("pCost").value=p.cost;
+     $("costHelp").textContent=p.type==="agroclip"?"Custo padrão cadastrado: R$ 0,10 por presilha.":"Você pode alterar o custo quando necessário.";
+     $("weightHelp").textContent=p.weight>0?"Peso calculado automaticamente pela quantidade.":"Peso ainda não cadastrado; este campo não interfere no preço.";
+   }
+   updateWeight();
+ };
+
+ const updateWeight=()=>{
+   const p=getProduct(),q=+$("pQty").value||0;
+   $("pWeight").value=p.weight>0?(p.weight*q).toFixed(3)+" kg":"Não cadastrado";
+ };
+
+ const updateRate=()=>{
+   const plat=$("pPlatform").value,type=$("pType").value,r=RATE_RULES[plat][type];
+   $("pCommission").value=r.commission;
+   $("pFixed").value=r.fixed;
+ };
+
+ $("pProduct").addEventListener("change",updateProductFields);
+ $("pQty").addEventListener("input",updateWeight);
+ ["pWidth","pHeight","pScreenRate","pVelcroRate"].forEach(id=>$(id).addEventListener("input",updateMosquitoCost));
+ $("pPlatform").addEventListener("change",()=>{$("pType").innerHTML=typeOptions($("pPlatform").value);updateRate()});
+ $("pType").addEventListener("change",updateRate);
+
+ $("calcInitial").addEventListener("click",()=>{
+   const idx=+$("pProduct").value,p=PRODUCTS[idx];
+   if(p.type==="mosquiteira") updateMosquitoCost();
+
+   const data={
+     id:Date.now(),
+     created:new Date().toLocaleString("pt-BR"),
+     productIndex:idx,
+     product:p.name,
+     productType:p.type,
+     listingStatus:$("pListingStatus").value,
+     previousPrice:+$("pPreviousPrice").value||0,
+     qty:+$("pQty").value||1,
+     cost:+$("pCost").value||0,
+     pack:+$("pPack").value||0,
+     platform:$("pPlatform").value,
+     type:$("pType").value,
+     commission:+$("pCommission").value||0,
+     fixed:+$("pFixed").value||0,
+     tax:+$("pTax").value||0,
+     desired:+$("pDesired").value||0,
+     price:0,
+     freight:0,
+     freeShipping:true,
+     status:"Aguardando frete",
+     width:p.type==="mosquiteira"?(+$("pWidth").value||0):0,
+     height:p.type==="mosquiteira"?(+$("pHeight").value||0):0,
+     screenRate:p.type==="mosquiteira"?(+$("pScreenRate").value||8.67):0,
+     velcroRate:p.type==="mosquiteira"?(+$("pVelcroRate").value||3):0
+   };
+
+   const r=calculate(data);
+   current={...data,price:r.price,net:r.net,margin:r.margin};
+   saveCurrent();
+
+   const oldResult=data.previousPrice>0?calculate({...data,price:data.previousPrice}):null;
+   let oldComparison="";
+   if(oldResult){
+     const diff=r.price-data.previousPrice;
+     const diffClass=oldResult.net<0?"bad":oldResult.margin<data.desired/100?"warn":"good";
+     oldComparison=`<div class="result ${diffClass}" style="margin-top:14px">
+       <h3>Análise do preço antigo</h3>
+       <div class="metrics">
+         <div class="metric"><small>Preço antigo</small><b>${money(data.previousPrice)}</b></div>
+         <div class="metric"><small>Lucro no preço antigo</small><b>${money(oldResult.net)}</b></div>
+         <div class="metric"><small>Margem antiga</small><b>${(oldResult.margin*100).toFixed(2)}%</b></div>
+         <div class="metric"><small>Diferença para o sugerido</small><b>${money(diff)}</b></div>
+       </div>
+       <div class="callout ${diffClass}">
+         ${oldResult.net<0
+           ?`Você estava perdendo aproximadamente <b>${money(Math.abs(oldResult.net))}</b> por venda.`
+           :oldResult.margin<data.desired/100
+             ?`O preço antigo dava lucro, mas ficava abaixo da margem desejada de <b>${data.desired.toFixed(2)}%</b>.`
+             :`O preço antigo já cobria os custos e atendia à margem desejada.`}
+         ${diff>0?` Para chegar ao preço sugerido, o ajuste seria de aproximadamente <b>${money(diff)}</b>.`:
+           diff<0?` O preço antigo estava aproximadamente <b>${money(Math.abs(diff))}</b> acima do preço sugerido.`:
+           ` O preço antigo coincide com o preço sugerido.`}
+       </div>
+     </div>`;
+   }
+
+   const specialBreakdown=p.type==="mosquiteira"
+     ?`<div class="callout good">
+       <b>Composição da mosquiteira:</b><br>
+       Medida por unidade: ${data.width.toFixed(2)} × ${data.height.toFixed(2)} m<br>
+       Área: ${(data.width*data.height).toFixed(2)} m²<br>
+       Velcro: ${((data.width+data.height)*2).toFixed(2)} m<br>
+       Custo de material por unidade: ${money(data.cost)}
+       </div>`
+     :p.type==="agroclip"
+       ?`<div class="callout good"><b>Presilha Agroclip:</b> ${data.qty} unidade(s) × ${money(data.cost)} = <b>${money(data.qty*data.cost)}</b> de custo do produto.</div>`
+       :"";
+
+   $("initialResult").innerHTML=`<div class="result good"><h3>Preço calculado</h3><div class="metrics">
+   <div class="metric"><small>Valor total para o Bling</small><b>${money(r.price)}</b></div>
+   <div class="metric"><small>Valor por unidade</small><b>${money(r.unitPrice)}</b></div>
+   <div class="metric"><small>Lucro sem frete</small><b>${money(r.net)}</b></div>
+   <div class="metric"><small>Margem</small><b>${(r.margin*100).toFixed(2)}%</b></div>
+   </div>${specialBreakdown}
+   <div class="callout good"><b>Leitura rápida:</b><br>${data.listingStatus==="Novo"
+     ?`Este é o preço inicial recomendado para cadastrar o produto.`
+     :data.previousPrice>0
+       ?`Abaixo você verá se o preço antigo estava dando lucro, prejuízo ou margem insuficiente.`
+       :`Informe o preço em que estava vendendo para comparar o anúncio antigo com o preço sugerido.`}</div>
+   <div class="actions"><button class="primary" id="saveGo">Salvar e ir para o frete real</button></div></div>${oldComparison}`;
+
+   $("saveGo").addEventListener("click",()=>{
+     sims.unshift({...current});
+     localStorage.setItem("jks_prec_20_sims",JSON.stringify(sims));
+     go("freight");
+   });
+ });
+
+ updateProductFields();
+}
+
+function freight(){
+ $("content").innerHTML=head("2. Informar o frete real","Escolha a simulação, informe o frete e veja o resultado real.")+
+ `<div class="grid grid2"><div class="card"><h3>Simulação publicada</h3>
+ <label>Escolha a simulação</label><select id="fSim"><option value="">Selecione</option>${sims.map((s,i)=>`<option value="${i}">${s.product} — ${s.qty} un. — ${s.type} — ${money(s.price)}</option>`).join("")}</select>
+ <div id="fFields" class="hidden"><div class="form" style="margin-top:14px">
+ <div><label>Preço publicado</label><input id="fPrice" type="number" step=".01"></div>
+ <div><label>Frete real</label><input id="fFreight" type="number" step=".01"></div>
+ <div><label>Quem paga o frete?</label><select id="fFree"><option value="yes">Empresa oferece frete grátis</option><option value="no">Comprador paga o frete</option></select></div>
+ </div><div class="actions"><button class="primary" id="recalcFreight">Recalcular</button></div></div></div>
+ <div class="card"><h3>Resultado e orientação</h3><div id="fResult" class="muted">Selecione uma simulação.</div></div></div>`;
+ $("fSim").addEventListener("change",()=>{const i=$("fSim").value;if(i==="")return;$("fFields").classList.remove("hidden");const s=sims[+i];$("fPrice").value=s.price;$("fFreight").value=s.freight||0;$("fFree").value=s.freeShipping===false?"no":"yes"});
+ $("recalcFreight").addEventListener("click",()=>{const i=+$("fSim").value,s=sims[i];s.price=+$("fPrice").value||0;s.freight=+$("fFreight").value||0;s.freeShipping=$("fFree").value==="yes";const r=calculate(s);s.net=r.net;s.margin=r.margin;s.status="Conferido";current={...s};sims[i]=s;localStorage.setItem("jks_prec_20_sims",JSON.stringify(sims));saveCurrent();
+ const cls=r.net<0?"bad":r.margin<s.desired/100?"warn":"good";
+ $("fResult").innerHTML=`<div class="result ${cls}"><h3>${r.net<0?"Prejuízo":r.margin<s.desired/100?"Margem abaixo do desejado":"Preço saudável"}</h3><div class="metrics">
+ <div class="metric"><small>Lucro real</small><b>${money(r.net)}</b></div><div class="metric"><small>Margem real</small><b>${(r.margin*100).toFixed(2)}%</b></div><div class="metric"><small>Preço mínimo</small><b>${money(r.minimum)}</b></div><div class="metric"><small>Preço ideal</small><b>${money(r.suggested)}</b></div>
+ </div><div class="actions"><button class="primary" id="goLab">Abrir laboratório</button></div></div>`;
+ $("goLab").addEventListener("click",()=>go("lab"));
+ });
+}
+
+
+function lab(){
+ if(!current){
+   $("content").innerHTML=head("3. Laboratório","Faça primeiro uma simulação.")+
+   `<div class="card"><button class="primary" id="startNow">Começar</button></div>`;
+   $("startNow").addEventListener("click",()=>go("initial"));
+   return;
+ }
+ const c=current;
+ $("content").innerHTML=head(
+   "3. Laboratório de decisão",
+   "Compare lucro por venda, lucro mensal e o ganho de visibilidade necessário para o Premium compensar."
+ )+
+ `<div class="grid grid2">
+   <div class="card">
+     <h3>Testar cenário</h3>
+     <div class="form">
+       <div>
+         <label>Tipo do anúncio</label>
+         <select id="lType">${typeOptions(c.platform,c.type)}</select>
+         <small class="help">Premium cobra mais comissão, mas pode aumentar exposição e conversão. O sistema não presume isso: você informa a expectativa de vendas.</small>
+       </div>
+       <div>
+         <label>Preço de venda</label>
+         <input id="lPrice" type="number" step=".01" value="${c.price}">
+       </div>
+       <div>
+         <label>Frete real</label>
+         <input id="lFreight" type="number" step=".01" value="${c.freight||0}">
+       </div>
+       <div>
+         <label>Frete grátis?</label>
+         <select id="lFree">
+           <option value="yes" ${c.freeShipping!==false?"selected":""}>Sim, a empresa paga</option>
+           <option value="no" ${c.freeShipping===false?"selected":""}>Não, comprador paga</option>
+         </select>
+       </div>
+       <div>
+         <label>Promoção (%)</label>
+         <input id="lPromo" type="number" step=".01" value="0">
+       </div>
+       <div>
+         <label>Margem mínima desejada (%)</label>
+         <input id="lDesired" type="number" step=".01" value="${c.desired}">
+       </div>
+       <div>
+         <label>Lucro mínimo por pedido (R$)</label>
+         <input id="lMinProfit" type="number" step=".01" value="10">
+         <small class="help">Protege produtos baratos: mesmo com margem positiva, a venda só é aprovada se sobrar pelo menos este valor.</small>
+       </div>
+       <div>
+         <label>Vendas mensais esperadas — Clássico</label>
+         <input id="lClassicSales" type="number" min="0" step="1" value="30">
+       </div>
+       <div>
+         <label>Vendas mensais esperadas — Premium</label>
+         <input id="lPremiumSales" type="number" min="0" step="1" value="40">
+         <small class="help">Use seus dados reais quando tiver. Isso mede se a visibilidade extra realmente compensa a comissão maior.</small>
+       </div>
+     </div>
+     <div class="callout">
+       <b>Regra principal:</b><br>
+       Primeiro o preço precisa pagar produto, embalagem, imposto, comissão, tarifa e frete. Depois disso, ainda deve atingir sua margem e o lucro mínimo em reais.
+     </div>
+   </div>
+
+   <div class="card">
+     <h3>Resultado do cenário</h3>
+     <div id="labResult"></div>
+   </div>
+ </div>
+
+ <h3 style="color:var(--blue);margin-top:24px">Comparação financeira</h3>
+ <div class="grid grid2">
+   <canvas id="compareChart" width="700" height="300"></canvas>
+   <canvas id="monthlyChart" width="700" height="300"></canvas>
+ </div>
+
+ <h3 style="color:var(--blue);margin-top:24px">Composição do preço escolhido</h3>
+ <canvas id="costChart" width="700" height="300"></canvas>`;
+
+ const update=()=>{
+   const type=$("lType").value;
+   const rule=RATE_RULES[c.platform][type];
+   const promo=+$("lPromo").value||0;
+   const minProfit=+$("lMinProfit").value||0;
+   const classicSales=+$("lClassicSales").value||0;
+   const premiumSales=+$("lPremiumSales").value||0;
+
+   const data={
+     ...c,
+     type,
+     commission:rule.commission,
+     fixed:rule.fixed,
+     price:(+$("lPrice").value||0)*(1-promo/100),
+     freight:+$("lFreight").value||0,
+     freeShipping:$("lFree").value==="yes",
+     desired:+$("lDesired").value||0
+   };
+
+   const r=calculate(data);
+
+   const classicRule=RATE_RULES[c.platform]["Clássico"];
+   const premiumRule=RATE_RULES[c.platform]["Premium"];
+
+   const classic=classicRule
+     ? calculate({...data,type:"Clássico",commission:classicRule.commission,fixed:classicRule.fixed})
+     : r;
+
+   const premium=premiumRule
+     ? calculate({...data,type:"Premium",commission:premiumRule.commission,fixed:premiumRule.fixed})
+     : null;
+
+   const classicMonthly=classic.net*classicSales;
+   const premiumMonthly=premium?premium.net*premiumSales:0;
+   const breakEvenSales=premium && premium.net>0 ? Math.ceil(classicMonthly/premium.net) : 0;
+   const upliftNeeded=premium && classicSales>0 ? ((breakEvenSales/classicSales)-1)*100 : 0;
+
+   const coversAll=r.net>=0;
+   const reachesMargin=r.margin>=data.desired/100;
+   const reachesAbsolute=r.net>=minProfit;
+   const approved=coversAll && reachesMargin && reachesAbsolute;
+   const cls=!coversAll?"bad":approved?"good":"warn";
+
+   let suggestion="";
+   if(!coversAll){
+     suggestion=`O preço atual não paga todos os custos. O preço mínimo para não perder dinheiro é <b>${money(r.minimum)}</b>.`;
+   }else if(!reachesAbsolute){
+     suggestion=`A venda dá lucro, mas sobra apenas <b>${money(r.net)}</b>. Para atingir o lucro mínimo de <b>${money(minProfit)}</b>, aumente o preço ou reduza algum custo.`;
+   }else if(!reachesMargin){
+     suggestion=`A venda cobre os custos e o lucro mínimo em reais, mas a margem está abaixo de <b>${data.desired.toFixed(2)}%</b>.`;
+   }else{
+     suggestion=`O cenário paga todos os custos, atinge o lucro mínimo e mantém a margem desejada.`;
+   }
+
+   if(premium){
+     if(premiumMonthly>classicMonthly){
+       suggestion+=` Com as vendas mensais informadas, o <b>Premium</b> gera aproximadamente <b>${money(premiumMonthly-classicMonthly)}</b> a mais por mês.`;
+     }else{
+       suggestion+=` Com as vendas mensais informadas, o <b>Clássico</b> gera aproximadamente <b>${money(classicMonthly-premiumMonthly)}</b> a mais por mês.`;
+     }
+     suggestion+=` Para o Premium superar o Clássico, ele precisa vender cerca de <b>${breakEvenSales} unidades/mês</b>`;
+     if(classicSales>0) suggestion+=`, aproximadamente <b>${Math.max(0,upliftNeeded).toFixed(1)}%</b> a mais que o Clássico`;
+     suggestion+=".";
+   }
+
+   if(data.freeShipping && data.freight>0){
+     suggestion+=` O frete grátis consome <b>${money(data.freight)}</b> por pedido.`;
+   }
+
+   const discountSafe = r.price>0 ? Math.max(0,(1-r.minimum/r.price)*100) : 0;
+
+   $("labResult").innerHTML=
+   `<div class="result ${cls}">
+      <div class="metrics">
+        <div class="metric"><small>Preço do cenário</small><b>${money(r.price)}</b></div>
+        <div class="metric"><small>Lucro por pedido</small><b>${money(r.net)}</b></div>
+        <div class="metric"><small>Margem</small><b>${(r.margin*100).toFixed(2)}%</b></div>
+        <div class="metric"><small>Lucro por unidade</small><b>${money(r.unitProfit)}</b></div>
+      </div>
+      <div class="metrics">
+        <div class="metric"><small>Cobre todos os custos?</small><b>${coversAll?"Sim":"Não"}</b></div>
+        <div class="metric"><small>Atinge lucro mínimo?</small><b>${reachesAbsolute?"Sim":"Não"}</b></div>
+        <div class="metric"><small>Atinge margem?</small><b>${reachesMargin?"Sim":"Não"}</b></div>
+        <div class="metric"><small>Desconto até o zero a zero</small><b>${discountSafe.toFixed(2)}%</b></div>
+      </div>
+      <div class="callout ${cls}">
+        <b>Recomendação:</b><br>${suggestion}
+      </div>
+      ${premium?`
+      <div class="table-wrap" style="margin-top:14px">
+        <table>
+          <tr><th>Cenário</th><th>Comissão</th><th>Lucro/venda</th><th>Vendas/mês</th><th>Lucro mensal</th></tr>
+          <tr><td>Clássico</td><td>${classic.commission.toFixed(1)}%</td><td>${money(classic.net)}</td><td>${classicSales}</td><td>${money(classicMonthly)}</td></tr>
+          <tr><td>Premium</td><td>${premium.commission.toFixed(1)}%</td><td>${money(premium.net)}</td><td>${premiumSales}</td><td>${money(premiumMonthly)}</td></tr>
+        </table>
+      </div>`:""}
+   </div>`;
+
+   drawCompare(classic,premium,r);
+   drawMonthly(classicMonthly,premiumMonthly);
+   drawCosts(r);
+ };
+
+ ["lType","lPrice","lFreight","lFree","lPromo","lDesired","lMinProfit","lClassicSales","lPremiumSales"]
+   .forEach(id=>$(id).addEventListener("input",update));
+
+ update();
+}
+
+
+function drawCompare(classic,premium,currentR){
+ const c=$("compareChart"),ctx=c.getContext("2d");ctx.clearRect(0,0,c.width,c.height);const vals=premium?[classic.net,premium.net]:[currentR.net],labs=premium?["Clássico","Premium"]:[currentR.type],max=Math.max(...vals,1),base=240,w=110,gap=90,start=120;
+ ctx.font="15px Arial";vals.forEach((v,i)=>{const h=Math.max(4,(Math.max(0,v)/max)*170),x=start+i*(w+gap);ctx.fillStyle="#113a6e";ctx.fillRect(x,base-h,w,h);ctx.fillStyle="#1f2937";ctx.fillText(labs[i],x+15,base+24);ctx.fillText(money(v),x+5,base-h-10)});
+}
+
+function drawMonthly(classicMonthly,premiumMonthly){
+ const c=$("monthlyChart"),ctx=c.getContext("2d");
+ ctx.clearRect(0,0,c.width,c.height);
+ const vals=[classicMonthly,premiumMonthly],labs=["Clássico/mês","Premium/mês"];
+ const max=Math.max(...vals,1),base=240,w=110,gap=90,start=120;
+ ctx.font="15px Arial";
+ vals.forEach((v,i)=>{
+   const h=Math.max(4,(Math.max(0,v)/max)*170),x=start+i*(w+gap);
+   ctx.fillStyle="#113a6e";
+   ctx.fillRect(x,base-h,w,h);
+   ctx.fillStyle="#1f2937";
+   ctx.fillText(labs[i],x-2,base+24);
+   ctx.fillText(money(v),x+2,base-h-10);
+ });
+}
+
+function drawCosts(r){
+ const c=$("costChart"),ctx=c.getContext("2d");ctx.clearRect(0,0,c.width,c.height);const vals=[r.productCost,r.pack,r.commissionValue,r.taxValue,r.fixed,r.freeShipping?r.freight:0,Math.max(0,r.net)],labs=["Produto","Embal.","Comissão","Imposto","Tarifa","Frete","Lucro"],max=Math.max(...vals,1),base=240,w=55,gap=28,start=35;
+ ctx.font="12px Arial";vals.forEach((v,i)=>{const h=Math.max(3,(v/max)*170),x=start+i*(w+gap);ctx.fillStyle="#113a6e";ctx.fillRect(x,base-h,w,h);ctx.fillStyle="#1f2937";ctx.fillText(labs[i],x-2,base+20);ctx.fillText(money(v),x-3,base-h-8)});
+}
+
+function tiers(){
+ if(!current){$("content").innerHTML=head("Kits e atacado","Faça primeiro uma simulação.")+`<div class="card"><button class="primary" id="startTier">Começar</button></div>`;$("startTier").addEventListener("click",()=>go("initial"));return}
+ $("content").innerHTML=head("Kits e atacado","Monte faixas como 1 unidade por R$ 145 e 5 unidades por um valor menor por peça.")+
+ `<div class="grid grid2"><div class="card"><h3>Faixas de quantidade</h3><div class="table-wrap"><table><thead><tr><th>Quantidade</th><th>Desconto sobre o preço ideal</th><th></th></tr></thead><tbody id="tierRows"></tbody></table></div><div class="actions"><button class="secondary" id="addTier">Adicionar faixa</button><button class="primary" id="calcTiers">Calcular</button></div></div>
+ <div class="card"><h3>Resultado</h3><div id="tierResult" class="muted">Calcule as faixas.</div><canvas id="tierChart" width="700" height="300"></canvas></div></div>`;
+ function add(q=1,d=0){const tr=document.createElement("tr");tr.innerHTML=`<td><input class="q" type="number" value="${q}" min="1"></td><td><input class="d" type="number" value="${d}" min="0" step=".01"></td><td><button class="danger del">Excluir</button></td>`;tr.querySelector(".del").addEventListener("click",()=>tr.remove());$("tierRows").appendChild(tr)}
+ [1,5,10,20,50,100].forEach(q=>add(q,0));
+ $("addTier").addEventListener("click",()=>add());
+ $("calcTiers").addEventListener("click",()=>{const qs=[...document.querySelectorAll(".q")],ds=[...document.querySelectorAll(".d")],rows=[];
+ qs.forEach((e,i)=>{const q=+e.value||1,d=+ds[i].value||0,base={...current,qty:q,price:0},ideal=calculate(base),actual=calculate({...base,price:ideal.price*(1-d/100)});rows.push({q,unit:actual.unitPrice,total:actual.price,profit:actual.net,margin:actual.margin,min:actual.minimum/q})});
+ $("tierResult").innerHTML=`<div class="table-wrap"><table><tr><th>Qtd.</th><th>Valor/un.</th><th>Total</th><th>Lucro</th><th>Margem</th><th>Mínimo/un.</th></tr>${rows.map(r=>`<tr><td>${r.q}</td><td>${money(r.unit)}</td><td>${money(r.total)}</td><td>${money(r.profit)}</td><td>${(r.margin*100).toFixed(2)}%</td><td>${money(r.min)}</td></tr>`).join("")}</table></div>`;
+ drawTier(rows);
+ });
+}
+function drawTier(rows){const c=$("tierChart"),ctx=c.getContext("2d");ctx.clearRect(0,0,c.width,c.height);const max=Math.max(...rows.map(r=>r.unit),1),base=240,w=55,gap=25,start=40;ctx.font="12px Arial";rows.forEach((r,i)=>{const h=(r.unit/max)*170,x=start+i*(w+gap);ctx.fillStyle="#113a6e";ctx.fillRect(x,base-h,w,h);ctx.fillStyle="#1f2937";ctx.fillText(r.q+" un.",x,base+20);ctx.fillText(money(r.unit),x-4,base-h-8)})}
+
+function promo(){
+ if(!current){$("content").innerHTML=head("Promoções","Faça primeiro uma simulação.")+`<div class="card"><button class="primary" id="startPromo">Começar</button></div>`;$("startPromo").addEventListener("click",()=>go("initial"));return}
+ $("content").innerHTML=head("Promoções","Descubra até onde pode dar desconto sem prejudicar o produto.")+
+ `<div class="grid grid2"><div class="card"><h3>Simular desconto</h3><div class="form"><div><label>Preço atual</label><input id="prPrice" type="number" value="${current.price}" step=".01"></div><div><label>Desconto (%)</label><input id="prDiscount" type="number" value="10" step=".01"></div><div><label>Preço promocional</label><input id="prFinal" type="number" step=".01"></div></div><div id="prResult"></div></div><div class="card"><h3>Impacto do desconto</h3><canvas id="promoChart" width="700" height="300"></canvas></div></div>`;
+ const update=()=>{const price=+$("prPrice").value||0,d=+$("prDiscount").value||0,final=price*(1-d/100);$("prFinal").value=final.toFixed(2);const r=calculate({...current,price:final});const cls=r.net<0?"bad":r.margin<current.desired/100?"warn":"good";$("prResult").innerHTML=`<div class="result ${cls}"><div class="metrics"><div class="metric"><small>Preço promocional</small><b>${money(final)}</b></div><div class="metric"><small>Lucro</small><b>${money(r.net)}</b></div><div class="metric"><small>Margem</small><b>${(r.margin*100).toFixed(2)}%</b></div><div class="metric"><small>Lucro/un.</small><b>${money(r.unitProfit)}</b></div></div></div>`;drawPromo(price)};
+ $("prPrice").addEventListener("input",update);$("prDiscount").addEventListener("input",update);update();
+}
+function drawPromo(price){const c=$("promoChart"),ctx=c.getContext("2d");ctx.clearRect(0,0,c.width,c.height);const pts=[];for(let d=0;d<=40;d+=5){const r=calculate({...current,price:price*(1-d/100)});pts.push({d,m:r.margin*100})}const min=Math.min(...pts.map(p=>p.m),0),max=Math.max(...pts.map(p=>p.m),1),left=55,base=240,w=580,h=170;ctx.strokeStyle="#113a6e";ctx.lineWidth=3;ctx.beginPath();pts.forEach((p,i)=>{const x=left+(p.d/40)*w,y=base-((p.m-min)/(max-min||1))*h;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke();ctx.font="12px Arial";ctx.fillStyle="#1f2937";pts.forEach(p=>{const x=left+(p.d/40)*w;ctx.fillText(p.d+"%",x-8,base+18)})}
+
+
+function psychologicalPrice(value){
+  if(!isFinite(value) || value<=0) return 0;
+  const whole=Math.floor(value);
+  const options=[whole-0.10,whole+0.90,whole+0.99,Math.ceil(value/5)*5-0.10,Math.ceil(value/10)*10-0.10].filter(v=>v>=value);
+  return Math.min(...options);
+}
+
+function strategy(){
+ if(!current){
+   $("content").innerHTML=head("Estratégia de venda","Faça primeiro uma simulação para receber recomendações.")+
+   `<div class="card"><button class="primary" id="startStrategy">Começar</button></div>`;
+   $("startStrategy").addEventListener("click",()=>go("initial"));
+   return;
+ }
+
+ const base=calculate(current);
+ const previous=current.previousPrice||0;
+ const healthy=base.suggested;
+ const oldResult=previous>0?calculate({...current,price:previous}):null;
+
+ const reserve10=healthy/0.90;
+ const reserve15=healthy/0.85;
+ const reserve20=healthy/0.80;
+
+ $("content").innerHTML=head(
+   "Estratégia de venda",
+   "Compare manter o preço, reduzir diretamente ou usar uma promoção verdadeira."
+ )+
+ `<div class="grid grid3">
+   <div class="card">
+     <span class="badge blue">Preço saudável</span>
+     <div class="kpi">${money(healthy)}</div>
+     <div class="muted">Cobre os custos e mantém ${current.desired.toFixed(2)}% de margem.</div>
+   </div>
+   <div class="card">
+     <span class="badge blue">Preço antigo</span>
+     <div class="kpi">${previous>0?money(previous):"Não informado"}</div>
+     <div class="muted">${oldResult?`Lucro de ${money(oldResult.net)} por venda.`:"Use no anúncio novo apenas como referência."}</div>
+   </div>
+   <div class="card">
+     <span class="badge green">Preço psicológico sugerido</span>
+     <div class="kpi">${money(psychologicalPrice(healthy))}</div>
+     <div class="muted">Arredondamento comercial sem ficar abaixo do valor saudável.</div>
+   </div>
+ </div>
+
+ <h3 style="color:var(--blue);margin-top:24px">Escolha a estratégia</h3>
+ <div class="grid grid3">
+   <div class="card">
+     <h3>1. Manter o preço antigo</h3>
+     <p>${previous>0?`Venda por <b>${money(previous)}</b>.`:"Nenhum preço antigo informado."}</p>
+     <div class="callout ${oldResult?(oldResult.net<0?"bad":oldResult.margin<current.desired/100?"warn":"good"):"warn"}">
+       ${oldResult
+         ? oldResult.net<0
+           ? `Não recomendado: prejuízo de ${money(Math.abs(oldResult.net))} por venda.`
+           : oldResult.margin<current.desired/100
+             ? `Dá lucro, mas a margem de ${(oldResult.margin*100).toFixed(2)}% fica abaixo do desejado.`
+             : `Boa opção para preservar lucro e criar cupons ou campanhas.`
+         : `Informe o preço antigo na primeira etapa para avaliar esta opção.`}
+     </div>
+   </div>
+
+   <div class="card">
+     <h3>2. Reduzir diretamente</h3>
+     <p>Alterar o anúncio para <b>${money(psychologicalPrice(healthy))}</b>.</p>
+     <div class="callout good">
+       Preço simples e competitivo. O cliente não verá um desconto destacado, mas você mantém a margem planejada.
+     </div>
+   </div>
+
+   <div class="card">
+     <h3>3. Usar promoção</h3>
+     <p>Manter um preço cheio e vender pelo preço saudável.</p>
+     <div class="callout good">
+       Melhor para destacar uma oferta real, desde que o preço cheio também seja praticado de forma legítima e compatível com as regras da plataforma.
+     </div>
+   </div>
+ </div>
+
+ <h3 style="color:var(--blue);margin-top:24px">Sugestões de preço cheio e promoção</h3>
+ <div class="card">
+   <div class="table-wrap">
+     <table>
+       <tr>
+         <th>Reserva para promoção</th>
+         <th>Preço cheio sugerido</th>
+         <th>Preço promocional</th>
+         <th>Desconto exibido</th>
+         <th>Lucro no promocional</th>
+         <th>Margem no promocional</th>
+       </tr>
+       ${[
+         {reserve:10,full:reserve10},
+         {reserve:15,full:reserve15},
+         {reserve:20,full:reserve20}
+       ].map(x=>{
+         const promoPrice=healthy;
+         const rr=calculate({...current,price:promoPrice});
+         return `<tr>
+           <td>${x.reserve}%</td>
+           <td>${money(psychologicalPrice(x.full))}</td>
+           <td>${money(psychologicalPrice(promoPrice))}</td>
+           <td>Aproximadamente ${x.reserve}%</td>
+           <td>${money(rr.net)}</td>
+           <td>${(rr.margin*100).toFixed(2)}%</td>
+         </tr>`;
+       }).join("")}
+     </table>
+   </div>
+   <div class="callout warn">
+     <b>Importante:</b> use promoção apenas quando o desconto for verdadeiro e permitido pela plataforma. O sistema serve para reservar margem e testar cenários, não para criar desconto enganoso.
+   </div>
+ </div>
+
+ <h3 style="color:var(--blue);margin-top:24px">Simulador personalizado</h3>
+ <div class="grid grid2">
+   <div class="card">
+     <div class="form">
+       <div>
+         <label>Preço cheio</label>
+         <input id="sFull" type="number" step=".01" value="${psychologicalPrice(reserve15).toFixed(2)}">
+       </div>
+       <div>
+         <label>Desconto (%)</label>
+         <input id="sDiscount" type="number" step=".01" value="15">
+       </div>
+       <div>
+         <label>Preço final</label>
+         <input id="sFinal" type="number" step=".01">
+       </div>
+     </div>
+     <div class="actions">
+       <button class="primary" id="calcStrategy">Analisar estratégia</button>
+     </div>
+   </div>
+   <div class="card">
+     <h3>Resultado</h3>
+     <div id="strategyResult"></div>
+   </div>
+ </div>
+
+ <h3 style="color:var(--blue);margin-top:24px">Comparação visual</h3>
+ <canvas id="strategyChart" width="900" height="320"></canvas>`;
+
+ const sync=()=>{
+   const full=+$("sFull").value||0;
+   const discount=+$("sDiscount").value||0;
+   $("sFinal").value=(full*(1-discount/100)).toFixed(2);
+ };
+ $("sFull").addEventListener("input",sync);
+ $("sDiscount").addEventListener("input",sync);
+ sync();
+
+ $("calcStrategy").addEventListener("click",()=>{
+   const full=+$("sFull").value||0;
+   const final=+$("sFinal").value||0;
+   const discount=full>0?(1-final/full)*100:0;
+   const r=calculate({...current,price:final});
+   const cls=r.net<0?"bad":r.margin<current.desired/100?"warn":"good";
+
+   let recommendation="";
+   if(r.net<0){
+     recommendation=`Não use essa promoção. Ela gera prejuízo de <b>${money(Math.abs(r.net))}</b> por venda.`;
+   }else if(r.margin<current.desired/100){
+     recommendation=`A promoção dá lucro, mas reduz a margem para <b>${(r.margin*100).toFixed(2)}%</b>.`;
+   }else{
+     recommendation=`A promoção permanece saudável e mantém lucro de <b>${money(r.net)}</b> por venda.`;
+   }
+
+   $("strategyResult").innerHTML=`<div class="result ${cls}">
+     <div class="metrics">
+       <div class="metric"><small>Preço cheio</small><b>${money(full)}</b></div>
+       <div class="metric"><small>Preço final</small><b>${money(final)}</b></div>
+       <div class="metric"><small>Desconto</small><b>${discount.toFixed(2)}%</b></div>
+       <div class="metric"><small>Lucro final</small><b>${money(r.net)}</b></div>
+     </div>
+     <div class="metrics">
+       <div class="metric"><small>Margem final</small><b>${(r.margin*100).toFixed(2)}%</b></div>
+       <div class="metric"><small>Preço mínimo</small><b>${money(r.minimum)}</b></div>
+       <div class="metric"><small>Lucro/unidade</small><b>${money(r.unitProfit)}</b></div>
+       <div class="metric"><small>Situação</small><b>${r.net<0?"Prejuízo":r.margin<current.desired/100?"Margem baixa":"Saudável"}</b></div>
+     </div>
+     <div class="callout ${cls}"><b>Recomendação:</b><br>${recommendation}</div>
+   </div>`;
+   drawStrategyChart(previous,healthy,full,final);
+ });
+
+ drawStrategyChart(previous,healthy,psychologicalPrice(reserve15),psychologicalPrice(healthy));
+}
+
+function drawStrategyChart(previous,healthy,full,final){
+ const c=$("strategyChart"),ctx=c.getContext("2d");
+ ctx.clearRect(0,0,c.width,c.height);
+ const vals=[
+   {label:"Preço antigo",value:previous||0},
+   {label:"Preço saudável",value:healthy||0},
+   {label:"Preço cheio",value:full||0},
+   {label:"Preço promocional",value:final||0}
+ ];
+ const max=Math.max(...vals.map(v=>v.value),1);
+ const base=260,w=115,gap=70,start=80;
+ ctx.font="14px Arial";
+ vals.forEach((item,i)=>{
+   const h=Math.max(3,(item.value/max)*190),x=start+i*(w+gap);
+   ctx.fillStyle="#113a6e";
+   ctx.fillRect(x,base-h,w,h);
+   ctx.fillStyle="#1f2937";
+   ctx.fillText(item.label,x-8,base+22);
+   ctx.fillText(money(item.value),x+8,base-h-10);
+ });
+}
+
+
+
+function direct(){
+ const P=[
+  ["Fecho Fenda (Nylon)",2.30,2.40,.40],
+  ["Fecho Fenda (Zamac)",2.85,3.05,1.85],
+  ["Fecho Manopla",2.60,2.75,.40],
+  ["Fecho Triângulo com Chave",2.60,2.75,.40],
+  ["Fecho Cremona (somente o fecho)",70,80,35],
+  ["Fecho Cremona Completo (com varetas)",95,105,47],
+  ["Pino para Dobradiça 1/4",.65,1,0],
+  ["Porca Losangular 1/4 ou 3/16 com mola",1.40,1.80,0],
+  ["Presilha Agroclip",0,0,.10],
+  ["Tela Mosquiteira com Velcro",0,0,0]
+ ];
+ $("content").innerHTML=head("Venda direta JKS","Descubra o menor preço seguro, o preço saudável e quanto sobra depois de pagar peça, embalagem, frete e a reserva do Simples.")+
+ `<div class="grid grid2">
+  <div class="card"><h3>Dados da venda</h3><div class="form">
+   <div><label>Tipo de cliente</label><select id="dType"><option>CNPJ</option><option>CPF</option></select></div>
+   <div><label>Documento</label><input id="dDoc" placeholder="CPF ou CNPJ"></div>
+   <div><label>Produto</label><select id="dProd">${P.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join("")}</select></div>
+   <div><label>Condição comercial</label><select id="dPay"><option value="cash">À vista / PIX</option><option value="term">Cartão / preço a prazo</option><option value="custom">Preço personalizado</option></select></div>
+   <div><label>Parcelamento no cartão</label><select id="dInstallments"><option>1x</option><option>2x sem juros</option><option>3x ou mais — juros do cliente</option></select></div>
+   <div><label>Quantidade</label><input id="dQty" type="number" min="1" value="100"></div>
+   <div><label>Preço unitário praticado</label><input id="dPrice" type="number" step=".01"></div>
+   <div><label>Custo unitário da peça</label><input id="dCost" type="number" step=".01" value="0"></div>
+   <div><label>Embalagem total</label><input id="dPack" type="number" step=".01" value="0"></div>
+   <div><label>Desconto total</label><input id="dDisc" type="number" step=".01" value="0"></div>
+   <div><label>Frete cobrado do cliente</label><input id="dFreightIn" type="number" step=".01" value="0"></div>
+   <div><label>Frete pago pela JKS</label><input id="dFreightOut" type="number" step=".01" value="0"></div>
+   <div><label>Emitirá NF-e?</label><select id="dInvoice"><option value="yes">Sim</option><option value="no">Não</option></select></div>
+   <div><label>Simples Nacional (%)</label><input id="dTax" type="number" step=".01" value="5.36"><small class="help">Alíquota aproximada informada pela contabilidade para 07/2026.</small></div>
+   <div><label>Margem de segurança saudável (%)</label><input id="dSafety" type="number" step=".01" value="15"><small class="help">Valor que deve sobrar depois de pagar todos os custos.</small></div>
+  </div><div class="actions"><button class="primary" id="dCalc">Calcular venda direta</button><button class="secondary" id="dToQuote">Usar no orçamento</button></div></div>
+  <div class="card"><h3>Tabela comercial atual</h3><div class="table-wrap"><table>
+   <tr><th>Produto</th><th>PIX</th><th>A prazo</th></tr>
+   ${P.map(p=>`<tr><td>${p[0]}</td><td>${p[1]?money(p[1]):"Preencher"}</td><td>${p[2]?money(p[2]):"Preencher"}</td></tr>`).join("")}
+  </table></div>
+  <div class="callout good"><b>Preços preenchidos manualmente.</b><br>Os valores à vista e a prazo podem ser alterados diretamente conforme a negociação. O Simples Nacional continua aparecendo apenas como reserva no cálculo da venda e não é mais embutido automaticamente no preço.</div>
+  <div class="callout"><b>Cartão:</b> até 2x sem juros. Acima disso, os juros ficam por conta do cliente; por isso não há campo de taxa de pagamento.</div></div>
+ </div><div id="dResult" style="margin-top:20px"></div>`;
+
+ const sync=()=>{
+  const p=P[+$("dProd").value],m=$("dPay").value;
+  if(m==="cash")$("dPrice").value=p[1].toFixed(2);
+  if(m==="term")$("dPrice").value=p[2].toFixed(2);
+  $("dCost").value=(p[3]||0).toFixed(2);
+ };
+ $("dProd").addEventListener("change",sync);$("dPay").addEventListener("change",sync);sync();
+
+ const calc=()=>{
+  const p=P[+$("dProd").value],q=+$("dQty").value||0,up=+$("dPrice").value||0,uc=+$("dCost").value||0;
+  const pack=+$("dPack").value||0,disc=+$("dDisc").value||0,fin=+$("dFreightIn").value||0,fout=+$("dFreightOut").value||0;
+  const tax=(+$("dTax").value||0)/100,safety=(+$("dSafety").value||0)/100,invoice=$("dInvoice").value==="yes";
+  const gross=q*up,products=Math.max(0,gross-disc),nf=products+fin,cost=q*uc,baseCosts=cost+pack+fout;
+  const taxValue=invoice?nf*tax:0,profit=nf-baseCosts-taxValue,margin=nf?profit/nf:0;
+  const minPriceTotal=(baseCosts-fin)/(1-(invoice?tax:0));
+  const healthyTotal=(baseCosts-fin)/(1-(invoice?tax:0)-safety);
+  const idealSafety=Math.max(safety,.25);
+  const idealTotal=(baseCosts-fin)/(1-(invoice?tax:0)-idealSafety);
+  const minUnit=q?minPriceTotal/q:0,healthyUnit=q?healthyTotal/q:0,idealUnit=q?idealTotal/q:0;
+  const cls=profit<0?"bad":margin<safety?"warn":"good";
+  const result={product:p[0],qty:q,unitPrice:up,condition:$("dPay").selectedOptions[0].text,installments:$("dInstallments").value,freight:fin,nf};
+  localStorage.setItem("jks_direct_last",JSON.stringify(result));
+  $("dResult").innerHTML=`<div class="result ${cls}"><h3>Resultado da venda direta</h3>
+   <div class="metrics">
+    <div class="metric"><small>Valor dos produtos</small><b>${money(gross)}</b></div>
+    <div class="metric"><small>Valor automático da NF-e</small><b>${money(nf)}</b></div>
+    <div class="metric"><small>Reserva do Simples</small><b>${money(taxValue)}</b></div>
+    <div class="metric"><small>Custo total</small><b>${money(baseCosts)}</b></div>
+   </div>
+   <div class="metrics">
+    <div class="metric"><small>Preço mínimo por unidade</small><b>${money(minUnit)}</b></div>
+    <div class="metric"><small>Preço saudável por unidade</small><b>${money(healthyUnit)}</b></div>
+    <div class="metric"><small>Preço ideal por unidade</small><b>${money(idealUnit)}</b></div>
+    <div class="metric"><small>Preço praticado</small><b>${money(up)}</b></div>
+   </div>
+   <div class="metrics">
+    <div class="metric"><small>Lucro líquido estimado</small><b>${money(profit)}</b></div>
+    <div class="metric"><small>Lucro por unidade</small><b>${money(q?profit/q:0)}</b></div>
+    <div class="metric"><small>Margem líquida</small><b>${(margin*100).toFixed(2)}%</b></div>
+    <div class="metric"><small>Situação</small><b>${profit<0?"Prejuízo":margin<safety?"Cobre custos, mas está apertado":"Venda saudável"}</b></div>
+   </div>
+   <div class="callout ${cls}"><b>${p[0]}</b><br>
+    ${invoice?`A venda reserva <b>${(tax*100).toFixed(2)}%</b> sobre o valor automático da NF-e.`:"A venda foi marcada sem emissão de NF-e."}
+    ${up<minUnit?`<br><b>Atenção:</b> o preço atual não cobre todos os custos.`:up<healthyUnit?`<br>O preço cobre os custos, mas fica abaixo da margem de segurança.`:`<br>O preço cobre peça, embalagem, frete, imposto e ainda deixa dinheiro para a empresa.`}
+   </div>
+  </div>`;
+  return result;
+ };
+ $("dCalc").addEventListener("click",calc);
+ $("dToQuote").addEventListener("click",()=>{calc();go("quote")});
+}
+
+
+
+
+function quote(){
+ const catalog=[
+  ["Fecho Fenda Nylon",2.30,2.40],
+  ["Fecho Fenda Zamac",2.85,3.05],
+  ["Fecho Manopla",2.60,2.75],
+  ["Fecho Triângulo com Chave",2.60,2.75],
+  ["Fecho Cremona",70,80],
+  ["Fecho Cremona Completo",95,105],
+  ["Pino para Dobradiça 1/4",.65,1],
+  ["Porca Losangular com Mola",1.40,1.80],
+  ["Presilha Agroclip",0,0],
+  ["Tela Mosquiteira com Velcro",0,0]
+ ];
+ const imported=JSON.parse(localStorage.getItem("jks_direct_last")||"null");
+ $("content").innerHTML=head("Gerador de orçamento","Apresente no mesmo orçamento os valores à vista no PIX e a prazo no cartão, deixando o cliente escolher a melhor condição.")+
+ `<div class="quote-shell">
+  <div class="card no-print">
+   <h3>Dados do orçamento e do cliente</h3>
+   <div class="form">
+    <div><label>Número</label><input id="qNumber" value="${String(Date.now()).slice(-6)}"></div>
+    <div><label>Data</label><input id="qDate" type="date" value="${new Date().toISOString().slice(0,10)}"></div>
+    <div><label>Validade</label><input id="qValidity" value="7 dias"></div>
+    <div><label>Cliente / Empresa</label><input id="qClient" placeholder="Nome do cliente"></div>
+    <div><label>CPF ou CNPJ</label><input id="qDoc"></div>
+    <div><label>CEP</label><input id="qCep" placeholder="00000-000"></div>
+    <div><label>Endereço</label><input id="qAddress" placeholder="Rua, avenida ou rodovia"></div>
+    <div><label>Número / Complemento</label><input id="qAddressNumber" placeholder="Número, sala, bloco..."></div>
+    <div><label>Bairro</label><input id="qDistrict"></div>
+    <div><label>Cidade / UF</label><input id="qCity"></div>
+    <div><label>Frete</label><select id="qFreightType"><option>FOB — por conta do cliente</option><option>CIF — pago pela SC Agroelétrico</option></select></div>
+    <div><label>Valor do frete cobrado</label><input id="qFreight" type="number" step=".01" value="${imported?.freight||0}"></div>
+    <div><label>Transportadora</label><input id="qCarrier"></div>
+    <div><label>Prazo estimado</label><input id="qDeadline" placeholder="Ex.: 3 dias úteis"></div>
+    <div><label>Volumes</label><input id="qVolumes" value="1"></div>
+    <div><label>Peso total (kg)</label><input id="qWeight" type="number" step=".001"></div>
+    <div><label>Medidas (A × L × C)</label><input id="qMeasures" placeholder="Ex.: 17 × 15 × 18 cm"></div>
+    <div><label>Observações</label><textarea id="qNotes" rows="3">Orçamento sujeito à disponibilidade de estoque. Pedido mínimo de 100 peças, exceto fechos Cremona. Frete FOB por conta do destinatário, salvo indicação diferente.</textarea></div>
+   </div>
+   <h3 style="margin-top:20px">Produtos</h3>
+   <div id="qItems" class="quote-items"></div>
+   <div class="actions"><button class="secondary" id="qAdd">+ Adicionar produto</button><button class="primary" id="qGenerate">Atualizar orçamento</button><button class="secondary" id="qPrint">Imprimir / Salvar em PDF</button></div>
+  </div>
+  <div class="quote-preview"><div id="qPaper" class="quote-paper"></div></div>
+ </div>`;
+
+ const addItem=(seed=null)=>{
+  const div=document.createElement("div");div.className="quote-row";
+  div.style.gridTemplateColumns="2.3fr .7fr 1fr 1fr auto";
+  div.innerHTML=`
+   <div><label>Produto</label><select class="qiProd">${catalog.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join("")}</select></div>
+   <div><label>Qtde</label><input class="qiQty" type="number" min="1" value="${seed?.qty||1}"></div>
+   <div><label>Preço PIX</label><input class="qiPix" type="number" step=".01" value="${seed?.unitPrice||catalog[0][1]}"></div>
+   <div><label>Preço a prazo</label><input class="qiTerm" type="number" step=".01" value="${catalog[0][2]}"></div>
+   <button class="danger remove-item">Remover</button>`;
+  $("qItems").appendChild(div);
+
+  if(seed){
+   const idx=Math.max(0,catalog.findIndex(p=>p[0].toLowerCase().includes((seed.product||"").toLowerCase().replace(" (nylon)","").replace(" (zamac)",""))));
+   div.querySelector(".qiProd").value=idx;
+   div.querySelector(".qiPix").value=(seed.unitPrice||catalog[idx][1]).toFixed(2);
+   div.querySelector(".qiTerm").value=catalog[idx][2].toFixed(2);
+  }
+
+  const sync=()=>{
+   const p=catalog[+div.querySelector(".qiProd").value];
+   div.querySelector(".qiPix").value=(p[1]||0).toFixed(2);
+   div.querySelector(".qiTerm").value=(p[2]||0).toFixed(2);
+   render();
+  };
+  div.querySelector(".qiProd").addEventListener("change",sync);
+  div.querySelector(".remove-item").addEventListener("click",()=>{div.remove();render()});
+  div.querySelectorAll("input,select").forEach(el=>el.addEventListener("input",render));
+  render();
+ };
+
+ const render=()=>{
+  const rows=[...document.querySelectorAll(".quote-row")].map(r=>{
+   const p=catalog[+r.querySelector(".qiProd").value];
+   const qty=+r.querySelector(".qiQty").value||0;
+   const pix=+r.querySelector(".qiPix").value||0;
+   const term=+r.querySelector(".qiTerm").value||0;
+   return {name:p[0],qty,pix,term,pixTotal:qty*pix,termTotal:qty*term};
+  });
+  const productsPix=rows.reduce((s,r)=>s+r.pixTotal,0);
+  const productsTerm=rows.reduce((s,r)=>s+r.termTotal,0);
+  const freight=+$("qFreight").value||0;
+  const totalPix=productsPix+freight;
+  const totalTerm=productsTerm+freight;
+  const economy=Math.max(0,totalTerm-totalPix);
+  const fullAddress=[
+    $("qAddress").value,
+    $("qAddressNumber").value,
+    $("qDistrict").value
+  ].filter(Boolean).join(", ");
+
+  $("qPaper").innerHTML=`
+   <div class="quote-header">
+    <div class="quote-brand">
+     <div class="mark">SC</div>
+     <h3>S C AGROELÉTRICO</h3>
+     <p>Acessórios para eletrometalúrgica</p>
+     <p><b>Razão Social:</b> S C AGROELETRICO PRODUTOS AGROPECUARIO LTDA</p>
+     <p><b>CNPJ:</b> 53.976.040/0001-30</p>
+     <p><b>Endereço:</b> Rua Luiz Arnaldo Giglioti, 530 — São José do Rio Preto/SP</p>
+     <p><b>CEP:</b> 15046-780</p>
+    </div>
+    <div class="quote-title"><h1>ORÇAMENTO</h1><div class="line"></div><p><b>Nº:</b> ${$("qNumber").value||"—"}</p><p><b>Data:</b> ${$("qDate").value?new Date($("qDate").value+"T12:00:00").toLocaleDateString("pt-BR"):"—"}</p></div>
+   </div>
+
+   <div class="quote-client">
+    <div><b>CLIENTE:</b> ${$("qClient").value||"Não informado"}</div>
+    <div><b>CPF/CNPJ:</b> ${$("qDoc").value||"—"}</div>
+    <div><b>CEP:</b> ${$("qCep").value||"—"}</div>
+    <div><b>CIDADE/UF:</b> ${$("qCity").value||"—"}</div>
+    <div style="grid-column:1/-1"><b>ENDEREÇO:</b> ${fullAddress||"—"}</div>
+    <div><b>VALIDADE:</b> ${$("qValidity").value||"—"}</div>
+   </div>
+
+   <table class="quote-table">
+    <tr><th>PRODUTO</th><th>QTDE</th><th>UNIT. PIX</th><th>TOTAL PIX</th><th>UNIT. A PRAZO</th><th>TOTAL A PRAZO</th></tr>
+    ${rows.map(r=>`<tr><td>${r.name}</td><td>${r.qty}</td><td>${money(r.pix)}</td><td><b>${money(r.pixTotal)}</b></td><td>${money(r.term)}</td><td><b>${money(r.termTotal)}</b></td></tr>`).join("")||`<tr><td colspan="6">Nenhum produto adicionado.</td></tr>`}
+   </table>
+
+   <div class="quote-total">
+    <div class="quote-box">PRODUTOS NO PIX<strong>${money(productsPix)}</strong></div>
+    <div class="quote-box">PRODUTOS A PRAZO<strong>${money(productsTerm)}</strong></div>
+    <div class="quote-box">FRETE<strong>${money(freight)}</strong></div>
+   </div>
+
+   <div class="quote-grand">
+    <div>TOTAL À VISTA — PIX<strong>${money(totalPix)}</strong></div>
+    <div>TOTAL A PRAZO — CARTÃO<strong>${money(totalTerm)}</strong></div>
+   </div>
+
+   <div class="quote-details">
+    <div><b>CONDIÇÕES DE PAGAMENTO</b><br>
+     PIX: pagamento à vista.<br>
+     Cartão de crédito: até 2x sem juros.<br>
+     De 3x até 12x: juros conforme a operadora da máquina.
+    </div>
+    <div><b>DADOS DO ENVIO</b><br>
+     Frete: ${$("qFreightType").value}<br>
+     Transportadora: ${$("qCarrier").value||"A definir"}<br>
+     Prazo: ${$("qDeadline").value||"A definir"}<br>
+     Volumes/Peso: ${$("qVolumes").value||"—"} vol. · ${$("qWeight").value||"—"} kg<br>
+     Medidas: ${$("qMeasures").value||"—"}
+    </div>
+   </div>
+
+   <div class="quote-details" style="margin-top:10px">
+    <div style="grid-column:1/-1"><b>OBSERVAÇÕES</b><br>${($("qNotes").value||"—").split("\n").join("<br>")}</div>
+   </div>
+
+   <div class="quote-footer">
+    <span>PIX (CNPJ): 53.976.040/0001-30</span>
+    <span>S C Agroelétrico — Rua Luiz Arnaldo Giglioti, 530 — CEP 15046-780 — São José do Rio Preto/SP</span>
+   </div>`;
+ };
+
+ $("qAdd").addEventListener("click",()=>addItem());
+ $("qGenerate").addEventListener("click",render);
+ $("qPrint").addEventListener("click",()=>{render();window.print()});
+ ["qNumber","qDate","qValidity","qClient","qDoc","qCep","qAddress","qAddressNumber","qDistrict","qCity","qFreightType","qFreight","qCarrier","qDeadline","qVolumes","qWeight","qMeasures","qNotes"].forEach(id=>$(id).addEventListener("input",render));
+ addItem(imported);
+ render();
+}
+
+
+function saved(){
+ $("content").innerHTML=head("Simulações salvas","Abra qualquer simulação e continue a análise.")+
+ `<div class="card">${sims.length?`<div class="table-wrap"><table><tr><th>Data</th><th>Produto</th><th>Situação</th><th>Preço antigo</th><th>Preço calculado</th><th>Frete</th><th>Ação</th></tr>${sims.map((s,i)=>`<tr><td>${s.created}</td><td>${s.product}</td><td>${s.listingStatus||"Existente"}</td><td>${s.previousPrice?money(s.previousPrice):"—"}</td><td>${money(s.price)}</td><td>${money(s.freight||0)}</td><td><button class="secondary openSaved" data-i="${i}">Abrir</button></td></tr>`).join("")}</table></div>`:`<p class="muted">Nenhuma simulação salva.</p>`}</div>`;
+ document.querySelectorAll(".openSaved").forEach(b=>b.addEventListener("click",()=>{current={...sims[+b.dataset.i]};saveCurrent();go("lab")}));
+}
+initial();
+</script>
+
+<script>
+(function(){
+  let deferredPrompt = null;
+
+  window.addEventListener("beforeinstallprompt", function(event){
+    event.preventDefault();
+    deferredPrompt = event;
+
+    if(!document.getElementById("installPwaBtn")){
+      const btn = document.createElement("button");
+      btn.id = "installPwaBtn";
+      btn.textContent = "Instalar aplicativo";
+      btn.style.cssText = "position:fixed;right:16px;bottom:16px;z-index:9999;background:#0b4f3a;color:white;border:0;border-radius:999px;padding:12px 18px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.22);cursor:pointer";
+      btn.onclick = async function(){
+        if(!deferredPrompt) return;
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        btn.remove();
+      };
+      document.body.appendChild(btn);
+    }
+  });
+
+  window.addEventListener("appinstalled", function(){
+    const btn = document.getElementById("installPwaBtn");
+    if(btn) btn.remove();
+  });
+
+  if("serviceWorker" in navigator){
+    window.addEventListener("load", function(){
+      navigator.serviceWorker.register("./sw.js").catch(function(err){
+        console.error("Falha ao registrar service worker:", err);
+      });
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

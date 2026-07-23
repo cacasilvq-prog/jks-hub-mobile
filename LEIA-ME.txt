@@ -1,0 +1,27 @@
+JKS HUB 4.6 PWA
+
+ARQUIVOS:
+- index.html
+- manifest.json
+- sw.js
+- pasta icons
+
+COMO PUBLICAR GRATUITAMENTE NO GITHUB PAGES:
+1. Crie uma conta gratuita em github.com.
+2. Crie um novo repositório chamado jks-hub.
+3. Envie todos os arquivos desta pasta, mantendo a pasta icons.
+4. Abra Settings > Pages.
+5. Em "Build and deployment", selecione "Deploy from a branch".
+6. Escolha a branch main e a pasta /root.
+7. Salve. O endereço ficará semelhante a:
+   https://SEU-USUARIO.github.io/jks-hub/
+
+COMO INSTALAR NO CELULAR:
+1. Abra o endereço publicado no Chrome.
+2. Toque no menu de três pontinhos.
+3. Toque em "Adicionar à tela inicial" ou "Instalar aplicativo".
+4. O JKS HUB ficará com ícone próprio e poderá funcionar offline após o primeiro acesso.
+
+IMPORTANTE:
+- O modo PWA exige que os arquivos estejam publicados em HTTPS.
+- Abrir apenas o index.html diretamente no celular não ativa completamente o modo offline/PWA.
