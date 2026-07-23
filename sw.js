@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "jks-hub-4-7-v1";
+const CACHE_NAME = "jks-hub-5-0-v1";
 const ASSETS = [
   "./",
   "./index.html",
